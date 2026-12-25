@@ -2,6 +2,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 
 from drone_sim import Drone, DroneState, PowerLine, Section, run_cycle
+from visual_demo import build_demo_frames, render_frame
 
 
 class DroneSimulationTests(unittest.TestCase):
@@ -45,6 +46,16 @@ class DroneSimulationTests(unittest.TestCase):
     def test_cannot_charge_without_an_attached_line(self) -> None:
         with self.assertRaises(RuntimeError):
             self.drone.charge()
+
+    def test_mission_control_replays_battery_and_line_status(self) -> None:
+        frames = build_demo_frames()
+        output = "\n".join(render_frame(frame, color=False) for frame in frames)
+
+        self.assertIn("BATTERY", output)
+        self.assertIn("CHARGING", output)
+        self.assertIn("HIDDEN", output)
+        self.assertIn("N1", output)
+        self.assertNotIn("\x1b[", output)
 
 
 if __name__ == "__main__":

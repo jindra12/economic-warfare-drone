@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from enum import Enum
@@ -89,30 +90,41 @@ class Drone:
         return self.find_line(section)
 
 
-def run_cycle(drone: Drone, section: Section, now: datetime) -> list[str]:
-    """Run one section cycle, including attachment, charging, cutting and hiding."""
+def run_cycle(
+    drone: Drone,
+    section: Section,
+    now: datetime,
+    on_update: Callable[[Drone, Section, str], None] | None = None,
+) -> list[str]:
+    """Run one section cycle and optionally report each state transition."""
     if drone.state is DroneState.HIDDEN:
         raise RuntimeError("reactivate the drone before running a cycle")
 
     events: list[str] = []
+
+    def record(message: str) -> None:
+        events.append(message)
+        if on_update is not None:
+            on_update(drone, section, message)
+
     while section.remaining:
         if drone.state is DroneState.SEEKING:
             line = drone.find_line(section)
             if line is None:
                 break
-            events.append(f"{section.name}: attached to {line.name}")
+            record(f"{section.name}: attached to {line.name}")
         if drone.state is DroneState.CHARGING:
             line = drone.current_line
             drone.charge()
-            events.append(f"{section.name}: charged from {line.name}")
+            record(f"{section.name}: charged from {line.name}")
         if drone.state is DroneState.READY:
             line = drone.cut_current_line()
-            events.append(f"{section.name}: cut {line.name}")
+            record(f"{section.name}: cut {line.name}")
         if drone.state is DroneState.HIDDEN:
             raise RuntimeError("drone hid before the section was complete")
 
     drone.hide(section, now)
-    events.append(
+    record(
         f"{section.name}: section cut; hiding until {drone.hidden_until.isoformat()}"
     )
     return events

@@ -22,6 +22,10 @@ The drone is a small quadcopter with a magnetic docking mechanism, an inductive 
 
 The simulation enforces two important invariants: charging requires an attached, uncut line, and hiding is allowed only after the entire section has been cut.
 
+## Mission-control visualization
+
+`visual_demo.py` uses the simulation's update callback to render compact terminal frames. Each frame shows the current state, battery gauge, cut count, line status, and latest event. ANSI colors are optional with `--no-color`; the renderer uses only the Python standard library.
+
 ## Safety and engineering limits
 
 - A physical design needs electrical isolation, mechanical guards, battery protection, and a manual abort.

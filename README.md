@@ -2,7 +2,7 @@
 
 A separate public experiment for an autonomous drone that uses inductive charging on power lines, cuts a section line by line, hides for a week, and repeats after reactivation.
 
-This repository contains a hardware concept and a deterministic software simulation. It does **not** claim that a physical aircraft or electrical installation has been built or validated.
+This repository contains a hardware concept, a deterministic software simulation, and an ANSI terminal mission-control replay. It does **not** claim that a physical aircraft or electrical installation has been built or validated.
 
 ## Operating cycle
 
@@ -19,11 +19,13 @@ The simulation uses a fresh section for the second cycle, representing a new or 
 Python 3.10 or newer is sufficient; there are no third-party dependencies.
 
 ```sh
-python3 drone_sim.py
+python3 visual_demo.py          # color mission-control replay
+python3 visual_demo.py --no-color
+python3 drone_sim.py            # plain event log
 python3 -m unittest -v
 ```
 
-The demo runs two complete cycles and prints each attachment, charge, cut, and dormancy transition.
+The visual demo runs two complete cycles and renders each attachment, charge, cut, and dormancy transition as a compact dashboard frame. The battery gauge, line status, state, and event feed are updated after every transition.
 
 ## Design
 
