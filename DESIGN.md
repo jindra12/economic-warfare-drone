@@ -26,6 +26,12 @@ The simulation enforces two important invariants: charging requires an attached,
 
 `visual_demo.py` uses the simulation's update callback to render compact terminal frames. Each frame shows the current state, battery gauge, cut count, line status, and latest event. ANSI colors are optional with `--no-color`; the renderer uses only the Python standard library.
 
+## 3D game adaptation
+
+`Wire Runner` is a browser game using Three.js and Vite. The player controls a quadcopter with WASD or arrow keys and cuts nearby wires with Space. Twelve wire segments form the section; each cut costs battery charge. Hovering beside an uncut wire without moving enables inductive charging.
+
+Three patrol drones move along fixed routes. Their red rings represent detection range. Detection increases inside a ring and decays outside it; reaching 100% ends the run. Cutting all wires clears the section, while an empty battery also ends the run. `src/gameLogic.js` contains pure movement, cutting, detection, and battery rules so they can be tested with Node's built-in test runner.
+
 ## Safety and engineering limits
 
 - A physical design needs electrical isolation, mechanical guards, battery protection, and a manual abort.
@@ -37,4 +43,4 @@ The simulation enforces two important invariants: charging requires an attached,
 
 ## Validation
 
-Run the standard-library test suite with `python3 -m unittest -v`. Hardware validation remains a separate phase and should include docking, charging, cutting, fail-safe behavior, and a complete dormancy/reactivation test.
+Run the standard-library test suite with `python3 -m unittest -v`. Run the frontend checks with `npm test` and `npm run build`. Hardware validation remains a separate phase and should include docking, charging, cutting, fail-safe behavior, and a complete dormancy/reactivation test.

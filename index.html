@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b16" />
+    <title>Wire Runner — Economic Warfare Drone</title>
+  </head>
+  <body>
+    <main id="app">
+      <div id="scene" aria-label="3D drone game scene"></div>
+
+      <header class="hud">
+        <div class="brand">
+          <span class="eyebrow">ECONOMIC WARFARE DRONE</span>
+          <h1>WIRE RUNNER</h1>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span>WIRES CUT</span>
+            <strong id="score">0 / 12</strong>
+          </div>
+          <div class="stat meter-stat">
+            <span>DETECTION</span>
+            <div class="meter"><div id="detection-fill"></div></div>
+            <strong id="detection-value">0%</strong>
+          </div>
+          <div class="stat meter-stat">
+            <span>BATTERY</span>
+            <div class="meter battery"><div id="battery-fill"></div></div>
+            <strong id="battery-value">100%</strong>
+          </div>
+        </div>
+      </header>
+
+      <div id="status" class="status">SYSTEM READY</div>
+      <div id="prompt" class="prompt">FIND A WIRE</div>
+      <footer class="controls">
+        <span><kbd>WASD</kbd> FLY</span>
+        <span><kbd>Space</kbd> CUT</span>
+        <span><kbd>R</kbd> RESTART</span>
+      </footer>
+
+      <section id="overlay" class="overlay">
+        <div class="panel">
+          <span class="eyebrow">AUTONOMOUS INFRASTRUCTURE EXPERIMENT</span>
+          <h2 id="overlay-title">WIRE RUNNER</h2>
+          <p id="overlay-text">
+            Cut as many power lines as possible. Stay outside the patrol drones' red detection rings.
+            Hover beside an uncut wire to recharge inductively.
+          </p>
+          <button id="start-button" type="button">LAUNCH DRONE</button>
+          <p class="hint">WASD / arrow keys to fly · Space to cut · R to restart</p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

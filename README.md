@@ -1,22 +1,34 @@
 # Economic Warfare Drone
 
-A separate public experiment for an autonomous drone that uses inductive charging on power lines, cuts a section line by line, hides for a week, and repeats after reactivation.
+A public experiment for an autonomous drone that uses inductive charging on power lines, cuts sections line by line, hides for a week, and repeats after reactivation. The repository now includes both the original simulation and a playable 3D game.
 
-This repository contains a hardware concept, a deterministic software simulation, and an ANSI terminal mission-control replay. It does **not** claim that a physical aircraft or electrical installation has been built or validated.
+These are software experiments and hardware concepts; no physical aircraft or electrical installation is claimed to be built or validated.
 
-## Operating cycle
+## Play the 3D game
 
-1. **Seek and attach:** the drone finds an uncut, energized line and attaches to it.
-2. **Inductive charge:** while attached, a receiver coil charges the drone battery from the line's magnetic field.
-3. **Cut and move:** once charged, it cuts that line, releases, and seeks the next uncut line in the same section.
-4. **Hide:** after every line in the section is cut, it moves to a perch and enters dormancy for seven days.
-5. **Reactivate:** after the dormancy period, it finds a line in a new or restored section and repeats the cycle.
+**Wire Runner** is a browser game built with Three.js and Vite. Fly a drone through a 3D grid, cut as many of the 12 wires as possible, and avoid the patrol drones' red detection rings.
 
-The simulation uses a fresh section for the second cycle, representing a new or repaired section. A real deployment must define how sections are selected and how lines are restored.
+Requirements: Node.js 22.12+ and npm.
 
-## Run the simulation
+```sh
+npm install
+npm run dev
+```
 
-Python 3.10 or newer is sufficient; there are no third-party dependencies.
+Open the local URL printed by Vite. Use **WASD** or the arrow keys to fly, **Space** to cut a nearby wire, and **R** to restart. Hover beside an uncut wire without moving to recharge inductively. Flying drains the battery, and each cut costs charge.
+
+Detection fills while inside a patrol ring and decays outside it. A full detection meter or an empty battery ends the run; cutting every wire clears the section.
+
+Validate the frontend with:
+
+```sh
+npm test
+npm run build
+```
+
+## Original simulation
+
+The deterministic Python simulation has no third-party dependencies and requires Python 3.10 or newer.
 
 ```sh
 python3 visual_demo.py          # color mission-control replay
@@ -25,8 +37,8 @@ python3 drone_sim.py            # plain event log
 python3 -m unittest -v
 ```
 
-The visual demo runs two complete cycles and renders each attachment, charge, cut, and dormancy transition as a compact dashboard frame. The battery gauge, line status, state, and event feed are updated after every transition.
+The visual demo runs two complete cycles and renders each attachment, charge, cut, and dormancy transition as a compact dashboard frame.
 
 ## Design
 
-See [DESIGN.md](DESIGN.md) for the proposed hardware architecture, state machine, safety constraints, and validation limits.
+See [DESIGN.md](DESIGN.md) for the hardware concept, simulation state machine, game rules, safety constraints, and validation limits.
